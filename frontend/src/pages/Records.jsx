@@ -430,7 +430,7 @@ const Records = () => {
     e.preventDefault();
     setIsDragging(false);
     const newFiles = Array.from(e.dataTransfer.files).filter(file => {
-      const ext = path.extname(file.name).toLowerCase();
+      const ext = `.${file.name.split('.').pop()?.toLowerCase() || ''}`;
       return ['.pdf', '.docx', '.png', '.jpg', '.jpeg'].includes(ext);
     });
     if (newFiles.length < e.dataTransfer.files.length) {
