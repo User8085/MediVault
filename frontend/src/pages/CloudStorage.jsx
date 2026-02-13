@@ -33,7 +33,7 @@ const plans = [
 // const [plan, setPlan] = useState('free');
 
 const CloudStorage = () => {
-  const [plan] = useState('basic');
+  const [plan, setPlan] = useState('basic');
   const [usedMB, setUsedMB] = useState(0);
   const [files, setFiles] = useState([]);
   const [historyData, setHistoryData] = useState([]);
@@ -45,7 +45,7 @@ const CloudStorage = () => {
     setUsedMB(parseFloat(getUsedStorageMB()));
     setFiles(getFileList());
     if (plan === 'ultimate') setHistoryData(getStorageHistory());
-  }, []);
+  }, [plan]);
 
   const breakdown = {
     labels: ['PDF', 'Image', 'Other'],

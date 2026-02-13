@@ -13,6 +13,7 @@ const Insights = () => {
   const [insights, setInsights] = useState(null);
   const [uploadedFiles, setUploadedFiles] = useState([]);
   const [showChatbot, setShowChatbot] = useState(false);
+  const user = JSON.parse(localStorage.getItem("user")) || {};
 
   // Load uploaded files from localStorage
   useEffect(() => {
@@ -25,7 +26,7 @@ const Insights = () => {
     const fetchInsights = async () => {
       try {
         setLoading(true);
-        const res = await fetch(`http://localhost:5600/api/insights/overall/${User._id}`);
+        const res = await fetch(`http://localhost:5600/api/insights/overall/${user?._id}`);
         if (!res.ok) throw new Error("Failed to fetch insights");
         const data = await res.json();
         console.log("[Fetched Insights]:", data);
