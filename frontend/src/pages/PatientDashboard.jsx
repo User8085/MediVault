@@ -23,7 +23,6 @@ import AnimatedSection from '../components/AnimatedSection';
 import Insight from '../components/Insight';
 import { getAppointments, getAppointmentCount } from '../utils/api';
 import toast, { Toaster } from 'react-hot-toast';
-import axios from 'axios';
 
 const PatientDashboard = () => {
   const bpRef = useRef(null);
@@ -91,11 +90,6 @@ const PatientDashboard = () => {
       });
     }
 
-    const timer = setTimeout(() => {
-      setLoading(false);
-      loadCharts();
-    }, 1500);
-
     const fetchData = async () => {
       try {
         if (user?._id) {
@@ -134,12 +128,13 @@ const PatientDashboard = () => {
     
 
 
+    fetchData();
+
     return () => {
       bpChartInstance.current?.destroy();
       sugarChartInstance.current?.destroy();
       window.removeEventListener("appointmentCountUpdated", handleCountUpdate);
     };
-    fetchData();
   }, [user]);
 
   const handleUploadToast = () => {
